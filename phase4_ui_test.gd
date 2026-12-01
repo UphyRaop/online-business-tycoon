@@ -287,8 +287,12 @@ func run() -> void:
 	expect(app.page == "Orders" and has_label("Store Operations"), "Order category opens customer orders")
 	press("Pre-orders")
 	expect(app.page == "Pre-orders" and has_label("Pre-orders"), "Order secondary route opens pre-order management")
-	press("Returns and Service")
-	expect(app.page == "Orders" and app.orders_tab == 1, "Returns and Service retains the existing customer-service screen")
+	expect(controls(app, "Button").filter(func(button): return button.text == "Returns and Service").is_empty(), "Redundant Returns and Service navigation tab is removed")
+	press("Customer Orders")
+	expect(app.page == "Orders" and has_label("Store Operations"), "Customer Orders returns to Store Operations")
+	app.orders_tab = 1
+	app.render()
+	expect(has_label("Store Operations"), "Customer service remains available through Store Operations")
 	app.orders_tab = 0
 	app.navigate("Orders")
 	expect(app.page_grid.get_child_count() == 2 and app.page_left_column.get_child_count() + app.page_right_column.get_child_count() == 3
