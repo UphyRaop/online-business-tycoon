@@ -1793,9 +1793,8 @@ func route_secondary(target: String) -> void:
 			render()
 		)
 		return
-	if target == "Returns & Service":
-		orders_tab = 1
-		target = "Orders"
+	if target == "Orders":
+		orders_tab = 0
 	navigate(target)
 
 func _reset_edit_modes() -> void:
@@ -2330,7 +2329,7 @@ func secondary_navigation(parent: Node) -> void:
 	var routes: Array = []
 	match category:
 		"Market": routes = [["Product Catalogue", "Market"], ["Inbound Stock", "Inbound Stock"], ["Supplier Relationships", "Supplier Relationships"], ["Supplier Returns", "Supplier Returns"]]
-		"Order": routes = [["Customer Orders", "Orders"], ["Pre-orders", "Pre-orders"], ["Returns and Service", "Returns & Service"]]
+		"Order": routes = [["Customer Orders", "Orders"], ["Pre-orders", "Pre-orders"]]
 		"Business": routes = [["Company Management", "Company Management"], ["Store Management", "Management"], ["Inventory Management", "My Products"], ["Store Profitability", "Store Profitability"]]
 		"Marketing": routes = [["Overview", "Advertising"], ["Ads Manager", "Campaign Manager"], ["Ads Analytics", "Advertising Analytics"]]
 		"Finance": routes = [["Dashboard", "Finance"], ["Statements", "Finance Statements"], ["Expenses", "Expense Management"]]
@@ -2352,9 +2351,8 @@ func secondary_navigation(parent: Node) -> void:
 		var title: String = route[0]
 		var target: String = route[1]
 		var selected := false
-		if target == "Returns & Service": selected = page == "Orders" and orders_tab == 1
-		elif target == "Pre-orders": selected = page == "Pre-orders"
-		elif target == "Customer Orders": selected = page == "Orders" and orders_tab != 1
+		if target == "Pre-orders": selected = page == "Pre-orders"
+		elif target == "Orders": selected = page == "Orders"
 		elif target == "Store Profitability": selected = page == "Store Profitability"
 		elif target == "Finance Statements": selected = page == "Finance Statements"
 		elif target == "Company Management": selected = page == "Business"
