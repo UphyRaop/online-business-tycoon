@@ -1,0 +1,27 @@
+extends SceneTree
+const Staff = preload("res://staff_management.gd")
+
+func _initialize() -> void:
+	var state := {"day": 10}
+	Staff.upgrade(state)
+	assert(state.staff.employees.is_empty())
+	assert(state.staff.next_employee_id == 1)
+	Staff.upgrade(state)
+	assert(state.staff.employees.is_empty())
+	var applicant := Staff.candidate(11, "Aisha", "operations_executive", 80, 220000)
+	assert(not applicant.is_empty())
+	state.staff.applicants.append(applicant)
+	var result := Staff.hire(state, applicant, "operations")
+	assert(result.ok)
+	assert(result.employee_id == 1)
+	assert(state.staff.employees.size() == 1)
+	assert(state.staff.applicants.is_empty())
+	assert(not Staff.hire(state, applicant, "operations").ok)
+	assert(is_equal_approx(Staff.onboarding_multiplier(state.staff.employees[0], 10), 0.7))
+	assert(is_equal_approx(Staff.onboarding_multiplier(state.staff.employees[0], 17), 1.0))
+	Staff.upgrade(state)
+	assert(state.staff.next_employee_id == 2)
+	assert(state.staff.employees.size() == 1)
+	assert(Staff.candidate(0, "", "bad_role", 0, -1).is_empty())
+	print("PHASE 5.1 STAFF FOUNDATION PASS")
+	quit(0)
